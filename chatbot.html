@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeatSeek AI Travel Assistant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="chatbot-style.css">
+    <link rel="shortcut icon" href="icon.png" type="image/x-icon">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="logo.jpeg" alt="SeatSeek" class="logo">
+                <span>SeatSeek</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="destinations.html" class="nav-link">Destinations</a></li>
+                <li><a href="chatbot.html" class="nav-link active">AI Assistant</a></li>
+                <li><a href="wishlist.html" class="nav-link">Wishlist</a></li>
+            </ul>
+            <div class="nav-user">
+                <span class="user-email" id="userEmail"></span>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+            <button class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Header Section -->
+            <section class="chatbot-header-section">
+                <div class="header-content">
+                    <h1 class="header-title">
+                        <i class="fas fa-robot"></i>
+                        AI Travel Assistant
+                    </h1>
+                    <p class="header-subtitle">
+                        Get personalized destination recommendations with full access to our 250+ destinations database
+                    </p>
+                    <div class="ai-features">
+                        <div class="feature-item">
+                            <i class="fas fa-database"></i>
+                            <span>Full Database Access</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-brain"></i>
+                            <span>AI Recommendations</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-images"></i>
+                            <span>Photos & Details</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-star"></i>
+                            <span>Best Matches</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AI Chatbot Container -->
+            <section class="ai-chatbot-section">
+                <div class="chatbot-container" id="chatbotContainer">
+                    <div class="chatbot-header">
+                        <div class="chatbot-header-info">
+                            <div class="bot-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="bot-info">
+                                <h3>SeatSeek AI Assistant</h3>
+                                <p class="bot-status"><i class="fas fa-circle online"></i> Online - Ready to help</p>
+                            </div>
+                        </div>
+                        <div class="chatbot-actions">
+                            <button class="minimize-btn" onclick="minimizeChat()">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <button class="fullscreen-btn" onclick="toggleFullscreen()">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Messages Area -->
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message welcome-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-text">
+                                    🌟 <strong>Welcome to SeatSeek AI Travel Assistant!</strong><br><br>
+                                    I have <strong>FULL AUTHORIZATION</strong> to access:
+                                    <ul class="ai-capabilities-list">
+                                        <li>🗄️ Complete destination database (250+ places)</li>
+                                        <li>📸 All destination photos and images</li>
+                                        <li>📋 Detailed descriptions and reviews</li>
+                                        <li>💰 Pricing and budget information</li>
+                                        <li>📅 Best travel times and duration</li>
+                                        <li>⭐ Ratings and popularity data</li>
+                                        <li>🏷️ Categories and tags</li>
+                                        <li>🎯 Attractions and highlights</li>
+                                    </ul>
+                                    <strong>Ask me anything!</strong> I can provide personalized recommendations based on your preferences.
+                                </div>
+                                <div class="message-time">Just now</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Suggestions -->
+                    <div class="quick-suggestions" id="quickSuggestions">
+                        <div class="suggestions-title">💡 Try asking me:</div>
+                        <div class="suggestion-buttons">
+                            <button class="suggestion-btn" onclick="sendQuickMessage('Show me the best beaches with photos and details')">
+                                <i class="fas fa-umbrella-beach"></i>
+                                Best Beaches
+                            </button>
+                            <button class="suggestion-btn" onclick="sendQuickMessage('Find adventure destinations with pictures under $150')">
+                                <i class="fas fa-mountain"></i>
+                                Adventure Travel
+                            </button>
+                            <button class="suggestion-btn" onclick="sendQuickMessage('Recommend romantic places with all details and photos')">
+                                <i class="fas fa-heart"></i>
+                                Romantic Spots
+                            </button>
+                            <button class="suggestion-btn" onclick="sendQuickMessage('Show budget destinations under $100 with full info')">
+                                <i class="fas fa-dollar-sign"></i>
+                                Budget Travel
+                            </button>
+                            <button class="suggestion-btn" onclick="sendQuickMessage('Find family-friendly places with photos and reviews')">
+                                <i class="fas fa-child"></i>
+                                Family Travel
+                            </button>
+                            <button class="suggestion-btn" onclick="sendQuickMessage('Show historical destinations with complete details')">
+                                <i class="fas fa-monument"></i>
+                                History & Culture
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Chat Input -->
+                    <div class="chat-input-area">
+                        <div class="chat-input-container">
+                            <input type="text" 
+                                   class="chat-input" 
+                                   id="chatInput" 
+                                   placeholder="Ask me about any destination, get recommendations, see photos and details..."
+                                   maxlength="500">
+                            <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="input-suggestions" id="inputSuggestions"></div>
+                        <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                            <div class="typing-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <span class="typing-text">AI is searching destinations...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Preview Panel -->
+                <div class="destination-preview-panel" id="destinationPreview" style="display: none;">
+                    <div class="preview-header">
+                        <h3><i class="fas fa-map-marker-alt"></i> Destination Details</h3>
+                        <button class="close-preview" onclick="closePreview()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="preview-content" id="previewContent">
+                        <!-- Dynamic content will be inserted here -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Database Status Panel -->
+    <div class="database-status" id="databaseStatus">
+        <div class="status-indicator">
+            <i class="fas fa-database"></i>
+            <span>Database: Connected</span>
+        </div>
+        <div class="data-count">
+            <span id="destinationCount">250</span> destinations loaded
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner-ring"></div>
+            <div class="loading-text">AI is analyzing destinations...</div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="auth-backend.js"></script>
+    <script src="rust-auth.js"></script>
+    <script src="destinations-script.js"></script>
+    <script src="wishlist-manager.js"></script>
+    <script src="ai-chatbot-script.js"></script>
+</body>
+</html>
+                <img src="icon.png" alt="SeatSeek" class="chatbot-logo">
+                <div>
+                    <h5>SeatSeek Assistant</h5>
+                    <span class="status">Online</span>
+                </div>
+            </div>
+            <div class="chatbot-controls">
+                <button class="btn-minimize" id="minimizeChat">
+                    <i class="fas fa-minus"></i>
+                </button>
+                <button class="btn-close" id="closeChat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="chatbot-messages" id="chatbotMessages">
+            <div class="message bot-message">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <p>Hello! Welcome to SeatSeek Tourism! 🌍</p>
+                    <p>I'm here to help you plan your perfect adventure. You can ask me about:</p>
+                    <ul>
+                        <li>🏔️ Tour destinations</li>
+                        <li>💰 Pricing information</li>
+                        <li>📅 Booking assistance</li>
+                        <li>🎒 Travel tips</li>
+                        <li>📞 Contact details</li>
+                    </ul>
+                    <p>How can I assist you today?</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-replies" id="quickReplies">
+            <button class="quick-reply-btn" data-message="Tell me about Europe tours">Europe Tours</button>
+            <button class="quick-reply-btn" data-message="What are your South Asia packages?">South Asia</button>
+            <button class="quick-reply-btn" data-message="How can I book a tour?">Book Tour</button>
+            <button class="quick-reply-btn" data-message="What are your contact details?">Contact Info</button>
+        </div>
+
+        <div class="chatbot-input">
+            <div class="input-group">
+                <input type="text" class="form-control" id="messageInput" placeholder="Type your message...">
+                <button class="btn btn-primary" id="sendMessage">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Integration on Main Page -->
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <h4><i class="fas fa-robot"></i> SeatSeek Tourism Chatbot Demo</h4>
+                    <p>This is a demonstration of how the chatbot would integrate with your tourism website. Click the chat button in the bottom-right corner to start chatting!</p>
+                    <p><strong>Features:</strong></p>
+                    <ul>
+                        <li>Intelligent responses about tour packages</li>
+                        <li>Booking assistance and information</li>
+                        <li>Quick reply buttons for common questions</li>
+                        <li>Responsive design for mobile and desktop</li>
+                        <li>Integration with your existing website theme</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="chatbot-script.js"></script>
+    <script>
+        // Replace your existing chatbot response generation with API calls
+        const response = await fetch('/api/chat/message', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sessionId: currentSessionId,
+            message: userMessage
+          })
+        });
+        
+        const data = await response.json();
+        // Use data.response for bot reply
+    </script>
+</body>
+</html>

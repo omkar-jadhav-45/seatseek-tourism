@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeatSeek Tourism - 3D Login</title>
+    <link rel="shortcut icon" type="image/jpeg" href="logo.jpeg" />
+    <link rel="stylesheet" href="login-style.css">
+    <link rel="stylesheet" href="logo-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+            }
+            
+            .nav-links a {
+                font-size: 0.9rem;
+                padding: 6px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+
+    <!-- 3D Background Animation -->
+    <div class="background-3d">
+        <div class="sphere sphere-1"></div>
+        <div class="sphere sphere-2"></div>
+        <div class="sphere sphere-3"></div>
+        <div class="cube cube-1"></div>
+        <div class="cube cube-2"></div>
+        <div class="floating-icons">
+            <i class="fas fa-plane"></i>
+            <i class="fas fa-mountain"></i>
+            <i class="fas fa-camera"></i>
+            <i class="fas fa-compass"></i>
+            <i class="fas fa-map-marked-alt"></i>
+        </div>
+    </div>
+
+    <!-- Particle System -->
+    <div id="particles"></div>
+
+    <!-- Main Login Container -->
+    <div class="login-container">
+        <div class="login-box">
+            <!-- Logo Section -->
+            <div class="logo-section">
+                <div class="logo-3d">
+                    <img src="logo.jpeg" alt="SeatSeek Tourism Logo" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3); border: 3px solid rgba(0, 212, 255, 0.5);">
+                </div>
+                <div style="background: rgba(0, 212, 255, 0.1); border-radius: 20px; padding: 8px 16px; margin-bottom: 15px; border: 1px solid rgba(0, 212, 255, 0.3);">
+                    <span style="color: #00d4ff; font-size: 0.85rem; font-weight: 600;">Step 2 of 3: Login Portal</span>
+                </div>
+                <h1 class="brand-title">SeatSeek Tourism</h1>
+                <p class="brand-subtitle">Discover Amazing Destinations</p>
+            </div>
+
+            <!-- Form Toggle Buttons -->
+            <div class="form-toggle" style="display: flex; background: rgba(255,255,255,0.1); border-radius: 25px; padding: 5px; margin-bottom: 30px; backdrop-filter: blur(10px); gap: 3px;">
+                <button type="button" id="loginToggle" class="toggle-btn active" onclick="showLoginForm()" style="flex: 1.2; padding: 12px 8px; border: none; background: linear-gradient(135deg, #00d4ff, #0099cc); color: white; border-radius: 20px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-size: 0.9rem;">
+                    <i class="fas fa-sign-in-alt" style="margin-right: 6px;"></i>
+                    Login
+                </button>
+                <button type="button" id="registerToggle" class="toggle-btn" onclick="showRegisterForm()" style="flex: 0.8; padding: 12px 6px; border: none; background: transparent; color: rgba(255,255,255,0.7); border-radius: 20px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-size: 0.85rem;">
+                    <i class="fas fa-user-plus" style="margin-right: 4px;"></i>
+                    Sign Up
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <div class="input-container">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            placeholder="Enter your email"
+                            required
+                            autocomplete="email"
+                        >
+                        <div class="input-underline"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-container">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                            <i class="fas fa-eye" id="toggleIcon"></i>
+                        </button>
+                        <div class="input-underline"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="login-btn">
+                        <span class="btn-text">ACCESS TOURISM PORTAL</span>
+                        <div class="btn-ripple"></div>
+                        <i class="fas fa-arrow-right btn-icon"></i>
+                    </button>
+                </div>
+
+                <!-- Guest Login Section -->
+                <div class="guest-login-section" style="margin: 20px 0; text-align: center;">
+                    <div style="display: flex; align-items: center; margin: 20px 0;">
+                        <div style="flex: 1; height: 1px; background: rgba(255,255,255,0.2);"></div>
+                        <span style="margin: 0 15px; color: rgba(255,255,255,0.6); font-size: 0.9rem;">OR</span>
+                        <div style="flex: 1; height: 1px; background: rgba(255,255,255,0.2);"></div>
+                    </div>
+                    <button type="button" class="guest-login-btn" onclick="handleGuestLogin()" style="background: linear-gradient(135deg, #28a745, #20c997); border: none; color: white; padding: 12px 25px; border-radius: 25px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; width: 100%; margin: 10px 0;">
+                        <i class="fas fa-user-friends" style="margin-right: 10px;"></i>
+                        <span>Continue as Guest</span>
+                        <i class="fas fa-arrow-right" style="margin-left: 10px;"></i>
+                    </button>
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.8rem; margin: 10px 0;">Access basic features without registration</p>
+                </div>
+
+                <!-- Error Message -->
+                <div class="error-message" id="errorMessage">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span id="errorText">Invalid credentials. Access restricted to authorized users only.</span>
+                </div>
+            </form>
+
+            <!-- Registration Form -->
+            <form class="register-form" id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <div class="input-container">
+                        <i class="fas fa-user input-icon"></i>
+                        <input 
+                            type="text" 
+                            id="regFullName" 
+                            name="fullName" 
+                            placeholder="Enter your full name"
+                            required
+                            autocomplete="name"
+                        >
+                        <div class="input-underline"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-container">
+                        <i class="fas fa-envelope input-icon"></i>
+                        <input 
+                            type="email" 
+                            id="regEmail" 
+                            name="email" 
+                            placeholder="Enter your email"
+                            required
+                            autocomplete="email"
+                        >
+                        <div class="input-underline"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-container">
+                        <i class="fas fa-phone input-icon"></i>
+                        <input 
+                            type="tel" 
+                            id="regPhone" 
+                            name="phone" 
+                            placeholder="Enter your phone number"
+                            required
+                            autocomplete="tel"
+                        >
+                        <div class="input-underline"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-container">
+                        <i class="fas fa-map-marker-alt input-icon"></i>
+                        <input 
+                            type="text" 
+                            id="regCountry" 
+                            name="country" 
+                            placeholder="Enter your country"
+                            required
+                            autocomplete="country-name"
+                        >
+                        <div class="input-underline"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-container">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input 
+                            type="password" 
+                            id="regPassword" 
+                            name="password" 
+                            placeholder="Create a password (6-10 chars, 1 uppercase)"
+                            required
+                            minlength="6"
+                            maxlength="10"
+                            pattern="^(?=.*[A-Z]).{6,10}$"
+                            title="Password must be 6-10 characters with at least one uppercase letter"
+                        >
+                        <button type="button" class="password-toggle" onclick="toggleRegPassword()">
+                            <i class="fas fa-eye" id="regToggleIcon"></i>
+                        </button>
+                        <div class="input-underline"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="input-container">
+                        <i class="fas fa-lock input-icon"></i>
+                        <input 
+                            type="password" 
+                            id="regConfirmPassword" 
+                            name="confirmPassword" 
+                            placeholder="Confirm your password"
+                            required
+                            minlength="6"
+                            maxlength="10"
+                        >
+                        <div class="input-underline"></div>
+                    </div>
+                </div>
+
+                <!-- Terms and Conditions -->
+                <div class="form-group" style="margin: 20px 0;">
+                    <label class="checkbox-container" style="display: flex; align-items: center; color: rgba(255,255,255,0.8); font-size: 0.9rem; cursor: pointer;">
+                        <input type="checkbox" id="termsCheckbox" required style="margin-right: 10px; transform: scale(1.2);">
+                        <span>I agree to the <a href="#" style="color: #00d4ff; text-decoration: none;">Terms & Conditions</a> and <a href="#" style="color: #00d4ff; text-decoration: none;">Privacy Policy</a></span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="register-btn" style="width: 100%; padding: 15px; background: linear-gradient(135deg, #28a745, #20c997); border: none; color: white; border-radius: 25px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <i class="fas fa-user-plus"></i>
+                        <span class="btn-text">CREATE ACCOUNT</span>
+                        <i class="fas fa-arrow-right btn-icon"></i>
+                    </button>
+                </div>
+
+                <!-- Registration Info -->
+                <div class="registration-info" style="margin-top: 20px; text-align: center;">
+                    <p style="color: rgba(255,255,255,0.6); font-size: 0.85rem; margin: 10px 0;">Join thousands of travelers exploring amazing destinations</p>
+                    <div style="display: flex; justify-content: center; gap: 15px; margin-top: 15px;">
+                        <div style="color: #28a745; font-size: 0.8rem;"><i class="fas fa-check" style="margin-right: 5px;"></i>Free Registration</div>
+                        <div style="color: #28a745; font-size: 0.8rem;"><i class="fas fa-check" style="margin-right: 5px;"></i>Instant Access</div>
+                        <div style="color: #28a745; font-size: 0.8rem;"><i class="fas fa-check" style="margin-right: 5px;"></i>250+ Destinations</div>
+                    </div>
+                </div>
+
+                <!-- Error Message for Registration -->
+                <div class="error-message" id="regErrorMessage">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span id="regErrorText">Please fill in all required fields correctly.</span>
+                </div>
+
+                <!-- Success Message for Registration -->
+                <div class="success-message" id="regSuccessMessage" style="background: linear-gradient(135deg, #28a745, #20c997); color: white; padding: 15px; border-radius: 10px; margin-top: 15px; display: none; text-align: center;">
+                    <i class="fas fa-check-circle" style="margin-right: 10px;"></i>
+                    <span id="regSuccessText">Account created successfully! Auto-logging you in...</span>
+                </div>
+            </form>
+
+            <!-- Additional Info -->
+            <div class="additional-info">
+                <div class="info-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Secure Access</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-globe"></i>
+                    <span>250+ Destinations</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-star"></i>
+                    <span>Premium Experience</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <p class="loading-text">Accessing Tourism Portal...</p>
+        </div>
+    </div>
+
+    <!-- Navigation Flow -->
+    <div style="position: fixed; bottom: 20px; left: 20px; display: flex; gap: 10px; z-index: 1000;">
+        <a href="status.html" style="background: rgba(255,255,255,0.1); color: white; padding: 10px 15px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s ease;">
+            <i class="fas fa-arrow-left" style="margin-right: 5px;"></i> Back: AI Assistant
+        </a>
+        <a href="destinations.html" style="background: linear-gradient(135deg, #00d4ff, #0099cc); color: white; padding: 10px 15px; border-radius: 20px; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: all 0.3s ease;">
+            Next: Destinations <i class="fas fa-arrow-right" style="margin-left: 5px;"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="login-footer">
+        <p>&copy; 2025 SeatSeek Tourism. All rights reserved.</p>
+        <p>Contact: <a href="mailto:omkarnjadhav6898.in@gmail.com">omkarnjadhav6898.in@gmail.com</a></p>
+    </footer>
+
+    <script src="auth-backend.js"></script>
+    <script src="rust-auth.js"></script>
+    <script src="email-service.js"></script>
+    <script src="login-script.js"></script>
+    <script src="wishlist-manager.js"></script>
+
+    <script>
+        // Wishlist functionality for login page
+        function toggleWishlistModal() {
+            // Redirect to destinations page to view wishlist
+            window.location.href = 'destinations.html#wishlist';
+        }
+
+        // Initialize wishlist count display
+        document.addEventListener('DOMContentLoaded', function() {
+            const wishlist = JSON.parse(localStorage.getItem('seatseek_wishlist') || '[]');
+            const countElement = document.getElementById('wishlistCount');
+            if (countElement) {
+                countElement.textContent = wishlist.length;
+            }
+        });
+    </script>
+
+    <style>
+        /* Wishlist count styling for login page */
+        .wishlist-count {
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+
+        /* Form Toggle Styles */
+        .toggle-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, #00d4ff, #0099cc) !important;
+            color: white !important;
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Registration Form Styles */
+        .register-form {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .register-btn:hover {
+            background: linear-gradient(135deg, #20c997, #28a745);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.3);
+        }
+
+        .checkbox-container input[type="checkbox"] {
+            accent-color: #00d4ff;
+        }
+
+        .success-message {
+            animation: slideInUp 0.5s ease;
+        }
+
+        .error-message.show {
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        /* Responsive improvements */
+        @media (max-width: 768px) {
+            .form-toggle {
+                margin-bottom: 20px;
+            }
+            
+            .registration-info > div {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</body>
+</html>

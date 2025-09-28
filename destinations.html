@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeatSeek Tourism - 250 Amazing Destinations</title>
+    <link rel="shortcut icon" type="image/jpeg" href="logo.jpeg" />
+    <link rel="stylesheet" href="destinations-style.css">
+    <link rel="stylesheet" href="logo-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <style>
+        /* Chatbot Styles */
+        .chat-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .live-chat-widget {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 380px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #e9ecef;
+        }
+
+        .chat-input {
+            padding: 20px;
+            border-top: 1px solid #e9ecef;
+            background: white;
+        }
+
+        .chat-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .chat-input input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .chat-input button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .live-chat-widget {
+                width: calc(100vw - 40px);
+                right: 20px;
+                left: 20px;
+                height: 70vh;
+            }
+        }
+
+        /* Wishlist Styles */
+        .wishlist-count {
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .wishlist-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .wishlist-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 80vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .wishlist-header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wishlist-body {
+            padding: 30px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .wishlist-item {
+            border: 1px solid #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .wishlist-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .wishlist-item-content {
+            padding: 15px;
+        }
+
+        .wishlist-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .wishlist-item-location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .wishlist-item-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .remove-wishlist-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .remove-wishlist-btn:hover {
+            background: #ee5a6f;
+            transform: scale(1.05);
+        }
+
+        .empty-wishlist {
+            text-align: center;
+            padding: 50px 20px;
+            color: #666;
+        }
+
+        .empty-wishlist i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .heart-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            z-index: 10;
+        }
+
+        .heart-icon:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .heart-icon.active {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .heart-icon.active:hover {
+            background: #ee5a6f;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Header -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo.jpeg" alt="SeatSeek Tourism Logo" style="height: 45px; width: auto; margin-right: 15px; border-radius: 10px;">
+                <span>SeatSeek Tourism</span>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="status.html" class="nav-link">AI Assistant</a>
+                <a href="login.html" class="nav-link">Login Portal</a>
+                <a href="destinations.html" class="nav-link active">Destinations</a>
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="#featured" class="nav-link">Featured</a>
+                <button class="nav-link wishlist-nav" onclick="toggleWishlistModal()" style="background: none; border: none; color: inherit; cursor: pointer; display: flex; align-items: center; gap: 5px;">
+                    <i class="fas fa-heart"></i>
+                    <span>Wishlist</span>
+                    <span class="wishlist-count" id="wishlistCount">0</span>
+                </button>
+                <div class="nav-user">
+                    <span class="user-email" id="userEmail"></span>
+                    <span class="user-type-badge" id="userTypeBadge" style="background: #28a745; color: white; padding: 4px 12px; border-radius: 15px; font-size: 0.8rem; margin: 0 10px; display: none;">REGISTERED</span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Welcome Success Message -->
+    <div style="position: fixed; top: 70px; right: 20px; z-index: 1001; background: linear-gradient(135deg, #28a745, #20c997); color: white; padding: 12px 20px; border-radius: 25px; box-shadow: 0 5px 20px rgba(40, 167, 69, 0.3); animation: slideInRight 0.5s ease;" id="welcomeMessage">
+        <i class="fas fa-check-circle" style="margin-right: 8px;"></i>
+        <span style="font-weight: 600;" id="welcomeText">Welcome! All 250+ destinations unlocked!</span>
+    </div>
+    
+    <script>
+        // Update welcome message based on user type
+        document.addEventListener('DOMContentLoaded', function() {
+            const userType = sessionStorage.getItem('userType');
+            const userEmail = sessionStorage.getItem('userEmail');
+            const userName = sessionStorage.getItem('userName');
+            const welcomeText = document.getElementById('welcomeText');
+            const stepIndicatorText = document.getElementById('stepIndicatorText');
+            const userEmailDisplay = document.getElementById('userEmail');
+            const userTypeBadge = document.getElementById('userTypeBadge');
+            
+            // Update navigation user info
+            if (userEmailDisplay && userEmail) {
+                userEmailDisplay.textContent = userEmail;
+            }
+            
+            if (userType === 'guest') {
+                welcomeText.innerHTML = 'Welcome Guest! Explore 250+ destinations!';
+                document.getElementById('welcomeMessage').style.background = 'linear-gradient(135deg, #667eea, #764ba2)';
+                if (stepIndicatorText) {
+                    stepIndicatorText.innerHTML = '🎯 Guest Access: All 250+ Destinations Available!';
+                }
+                if (userTypeBadge) {
+                    userTypeBadge.textContent = 'GUEST';
+                    userTypeBadge.style.background = '#667eea';
+                    userTypeBadge.style.display = 'inline-block';
+                }
+            } else if (userType === 'premium') {
+                welcomeText.innerHTML = 'Welcome Premium User! Full access unlocked!';
+                if (stepIndicatorText) {
+                    stepIndicatorText.innerHTML = '👑 Premium Access: All Features Unlocked!';
+                }
+                if (userTypeBadge) {
+                    userTypeBadge.textContent = 'PREMIUM';
+                    userTypeBadge.style.background = '#ffd700';
+                    userTypeBadge.style.color = '#333';
+                    userTypeBadge.style.display = 'inline-block';
+                }
+            } else if (userType === 'registered') {
+                const displayName = userName || userEmail?.split('@')[0] || 'User';
+                welcomeText.innerHTML = `Welcome ${displayName}! Full access unlocked - All 250+ destinations available!`;
+                document.getElementById('welcomeMessage').style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+                if (stepIndicatorText) {
+                    stepIndicatorText.innerHTML = '✅ Registered User: Complete Access Granted!';
+                }
+                if (userTypeBadge) {
+                    userTypeBadge.textContent = 'REGISTERED';
+                    userTypeBadge.style.background = '#28a745';
+                    userTypeBadge.style.display = 'inline-block';
+                }
+            }
+            
+            // Hide step indicator after 0.5 seconds
+            setTimeout(() => {
+                const stepIndicator = document.querySelector('.step-indicator');
+                if (stepIndicator) {
+                    stepIndicator.style.animation = 'fadeOutUp 0.5s ease forwards';
+                    setTimeout(() => {
+                        stepIndicator.style.display = 'none';
+                    }, 500);
+                }
+            }, 500);
+            
+            // Hide welcome message after 5 seconds
+            setTimeout(() => {
+                const welcomeMsg = document.getElementById('welcomeMessage');
+                if (welcomeMsg) {
+                    welcomeMsg.style.animation = 'slideOutRight 0.5s ease forwards';
+                }
+            }, 5000);
+        });
+    </script>
+    
+    <style>
+        @keyframes slideOutRight {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+        
+        @keyframes fadeOutUp {
+            from { 
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+            to { 
+                transform: translateX(-50%) translateY(-50px);
+                opacity: 0;
+            }
+        }
+    </style>
+    
+    <style>
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3); }
+            50% { box-shadow: 0 12px 40px rgba(102, 126, 234, 0.5), 0 0 30px rgba(102, 126, 234, 0.3); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-5px); }
+            60% { transform: translateY(-3px); }
+        }
+        
+        .hero-stats .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.25);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+        }
+        
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(255, 107, 107, 0.6);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-cta-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero-cta-container button {
+                width: 100%;
+                justify-content: center;
+                margin-right: 0;
+            }
+        }
+    </style>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+            <!-- Success Step Indicator -->
+            <div class="step-indicator" style="position: absolute; top: 120px; left: 50%; transform: translateX(-50%); z-index: 10; background: rgba(102, 126, 234, 0.95); color: white; padding: 18px 50px; border-radius: 40px; backdrop-filter: blur(15px); border: 2px solid rgba(255,255,255,0.3); box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3); animation: pulseGlow 2s infinite; min-width: 400px; text-align: center;">
+                <i class="fas fa-check-circle" style="margin-right: 15px; color: #28a745; font-size: 1.3rem;"></i>
+                <span style="font-weight: 700; font-size: 1.1rem; letter-spacing: 0.5px;" id="stepIndicatorText">🎉 Step 3 of 3: All Destinations Unlocked!</span>
+                <i class="fas fa-star" style="margin-left: 15px; color: #ffd700; font-size: 1.2rem;"></i>
+            </div>
+            
+            <!-- Hero Background Video/Image -->
+            <div class="hero-bg-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); opacity: 0.8;"></div>
+            
+            <!-- Animated Background Elements -->
+            <div class="floating-elements" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 2;">
+                <div class="floating-shape" style="position: absolute; top: 20%; left: 10%; width: 80px; height: 80px; background: rgba(255,255,255,0.1); border-radius: 50%; animation: float 6s ease-in-out infinite;"></div>
+                <div class="floating-shape" style="position: absolute; top: 60%; right: 15%; width: 60px; height: 60px; background: rgba(255,255,255,0.08); border-radius: 50%; animation: float 8s ease-in-out infinite reverse;"></div>
+                <div class="floating-shape" style="position: absolute; bottom: 30%; left: 20%; width: 100px; height: 100px; background: rgba(255,255,255,0.05); border-radius: 50%; animation: float 7s ease-in-out infinite;"></div>
+            </div>
+        </div>
+        
+        <div class="hero-content" style="position: relative; z-index: 5; text-align: center; padding: 0 20px;">
+            <!-- Main Heading -->
+            <div class="hero-heading-container" data-aos="fade-up">
+                <h1 class="hero-title" style="font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700; color: white; margin-bottom: 20px; text-shadow: 0 4px 20px rgba(0,0,0,0.3); line-height: 1.2;">
+                    Discover 250+ Amazing
+                    <span style="background: linear-gradient(135deg, #ffd700, #ffed4e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; -webkit-text-fill-color: transparent; display: block;">Destinations</span>
+                </h1>
+            </div>
+            
+            <!-- Subtitle -->
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200" style="font-size: clamp(1.1rem, 2vw, 1.4rem); color: rgba(255,255,255,0.9); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto; line-height: 1.6; text-shadow: 0 2px 10px rgba(0,0,0,0.2);">
+                🌍 Explore the world's most breathtaking places with our carefully curated collection of stunning destinations across all continents
+            </p>
+            
+            <!-- Enhanced Stats -->
+            <div class="hero-stats" data-aos="fade-up" data-aos-delay="400" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 30px; max-width: 800px; margin: 0 auto 50px auto;">
+                <div class="stat-item" style="background: rgba(255,255,255,0.15); padding: 25px 20px; border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s ease;">
+                    <span class="stat-number" style="display: block; font-size: 2.5rem; font-weight: 800; color: #ffd700; margin-bottom: 5px;">250+</span>
+                    <span class="stat-label" style="color: rgba(255,255,255,0.9); font-weight: 600; font-size: 1rem;">🏛️ Destinations</span>
+                </div>
+                <div class="stat-item" style="background: rgba(255,255,255,0.15); padding: 25px 20px; border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s ease;">
+                    <span class="stat-number" style="display: block; font-size: 2.5rem; font-weight: 800; color: #ffd700; margin-bottom: 5px;">60+</span>
+                    <span class="stat-label" style="color: rgba(255,255,255,0.9); font-weight: 600; font-size: 1rem;">🌎 Countries</span>
+                </div>
+                <div class="stat-item" style="background: rgba(255,255,255,0.15); padding: 25px 20px; border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); transition: all 0.3s ease;">
+                    <span class="stat-number" style="display: block; font-size: 2.5rem; font-weight: 800; color: #ffd700; margin-bottom: 5px;">7</span>
+                    <span class="stat-label" style="color: rgba(255,255,255,0.9); font-weight: 600; font-size: 1rem;">🗺️ Continents</span>
+                </div>
+            </div>
+            
+            <!-- Enhanced CTA Button -->
+            <div class="hero-cta-container" data-aos="zoom-in" data-aos-delay="600">
+                <button class="hero-cta" onclick="scrollToDestinations()" style="background: linear-gradient(135deg, #ff6b6b, #ee5a52); color: white; border: none; padding: 18px 40px; border-radius: 50px; font-size: 1.2rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4); text-transform: uppercase; letter-spacing: 1px; display: inline-flex; align-items: center; gap: 12px; margin-right: 20px;">
+                    <span>🚀 Explore Now</span>
+                    <i class="fas fa-arrow-down" style="animation: bounce 2s infinite;"></i>
+                </button>
+                
+                <button onclick="document.getElementById('chatToggle').click()" style="background: rgba(255,255,255,0.2); color: white; border: 2px solid rgba(255,255,255,0.5); padding: 18px 30px; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; backdrop-filter: blur(10px); display: inline-flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-robot"></i>
+                    <span>Ask AI Assistant</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search and Filter Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container" data-aos="fade-up">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search destinations, countries, or attractions...">
+                    <button class="search-btn" onclick="searchDestinations()">Search</button>
+                </div>
+                
+                <div class="filter-controls">
+                    <select id="continentFilter" onchange="filterDestinations()">
+                        <option value="">All Continents</option>
+                        <option value="Asia">Asia</option>
+                        <option value="Europe">Europe</option>
+                        <option value="Africa">Africa</option>
+                        <option value="North America">North America</option>
+                        <option value="South America">South America</option>
+                        <option value="Australia">Australia & Oceania</option>
+                    </select>
+                    
+                    <select id="categoryFilter" onchange="filterDestinations()">
+                        <option value="">All Categories</option>
+                        <option value="Beach">Beach</option>
+                        <option value="Mountain">Mountain</option>
+                        <option value="City">City</option>
+                        <option value="Historical">Historical</option>
+                        <option value="Adventure">Adventure</option>
+                        <option value="Nature">Nature</option>
+                        <option value="Cultural">Cultural</option>
+                        <option value="Religious">Religious</option>
+                        <option value="Island">Island</option>
+                        <option value="Desert">Desert</option>
+                    </select>
+                    
+                    <select id="sortFilter" onchange="sortDestinations()">
+                        <option value="name">Sort by Name</option>
+                        <option value="rating">Sort by Rating</option>
+                        <option value="popularity">Sort by Popularity</option>
+                        <option value="country">Sort by Country</option>
+                    </select>
+                    
+                    <button class="reset-filters" onclick="resetFilters()">
+                        <i class="fas fa-refresh"></i>
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Destinations -->
+    <section class="featured-section" id="featured">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Featured Destinations</h2>
+            <div class="featured-grid" id="featuredGrid">
+                <!-- Featured destinations will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Explore by Category</h2>
+            <div class="categories-grid" data-aos="fade-up" data-aos-delay="200">
+                <div class="category-card" data-category="Beach">
+                    <div class="category-icon">🏖️</div>
+                    <h3>Beaches</h3>
+                    <p>Pristine coastlines and tropical paradises</p>
+                </div>
+                <div class="category-card" data-category="Mountain">
+                    <div class="category-icon">🏔️</div>
+                    <h3>Mountains</h3>
+                    <p>Majestic peaks and scenic landscapes</p>
+                </div>
+                <div class="category-card" data-category="City">
+                    <div class="category-icon">🏙️</div>
+                    <h3>Cities</h3>
+                    <p>Urban adventures and metropolitan experiences</p>
+                </div>
+                <div class="category-card" data-category="Historical">
+                    <div class="category-icon">🏛️</div>
+                    <h3>Historical</h3>
+                    <p>Ancient wonders and cultural heritage</p>
+                </div>
+                <div class="category-card" data-category="Adventure">
+                    <div class="category-icon">🎯</div>
+                    <h3>Adventure</h3>
+                    <p>Thrilling experiences and outdoor activities</p>
+                </div>
+                <div class="category-card" data-category="Nature">
+                    <div class="category-icon">🌿</div>
+                    <h3>Nature</h3>
+                    <p>National parks and wildlife sanctuaries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Destinations Grid -->
+    <section class="destinations-section" id="destinations">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title" data-aos="fade-up">All Destinations</h2>
+                <div class="results-info" style="display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.1); padding: 15px 25px; border-radius: 25px; backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); margin: 20px 0;">
+                    <span id="resultsCount" style="font-size: 1.1rem; font-weight: 600; color: #333; display: flex; align-items: center; gap: 10px;"><i class="fas fa-map-marked-alt" style="color: #667eea;"></i>250 destinations found</span>
+                    <div class="view-toggle" style="display: flex; gap: 10px;">
+                        <button class="view-btn active" data-view="grid" onclick="toggleView('grid')" style="padding: 8px 12px; border: none; border-radius: 10px; background: #667eea; color: white; cursor: pointer; transition: all 0.3s ease;">
+                            <i class="fas fa-th"></i>
+                        </button>
+                        <button class="view-btn" data-view="list" onclick="toggleView('list')" style="padding: 8px 12px; border: none; border-radius: 10px; background: rgba(102, 126, 234, 0.2); color: #667eea; cursor: pointer; transition: all 0.3s ease;">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="destinations-grid" id="destinationsGrid">
+                <!-- Destinations will be loaded here -->
+            </div>
+            
+            <div class="load-more-container">
+                <button class="load-more-btn" id="loadMoreBtn" onclick="loadMoreDestinations()">
+                    <span>Load More Destinations</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destination Detail Modal -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+        <div class="destination-modal" id="destinationModal" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="modal-content" id="modalContent">
+                <!-- Modal content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loading-spinner" id="loadingSpinner">
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <div class="spinner-ring"></div>
+        <p>Loading amazing destinations...</p>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>SeatSeek Tourism</h3>
+                    <p>Discover the world's most amazing destinations with our comprehensive travel guide.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#destinations">Destinations</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#featured">Featured</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-envelope"></i> omkarnjadhav6898.in@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 1800 22 0000</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Available Worldwide</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 SeatSeek Tourism. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chat Toggle Button -->
+    <div class="chat-toggle" id="chatToggle" onclick="toggleChat()">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <!-- Live Chat Widget -->
+    <div class="live-chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <div style="display: flex; align-items: center;">
+                <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h4 style="margin: 0; font-size: 1.1rem;">AI Travel Assistant</h4>
+                    <p style="margin: 0; font-size: 0.8rem; opacity: 0.8;">Online • Ready to help</p>
+                </div>
+            </div>
+            <button onclick="toggleChat()" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    <p style="margin: 0;">👋 Hello! I'm your AI Travel Assistant. I can help you find the perfect destination from our 250+ amazing places!</p>
+                </div>
+            </div>
+            <div class="message bot">
+                <div class="message-content">
+                    <p style="margin: 0;">I can help you with:</p>
+                    <ul style="margin: 5px 0; padding-left: 15px;">
+                        <li>"Show me beach destinations"</li>
+                        <li>"Best budget destinations"</li>
+                        <li>"Romantic places for couples"</li>
+                        <li>"Family-friendly destinations"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input">
+            <div class="chat-input-group">
+                <input type="text" id="chatInput" placeholder="Ask about destinations, travel tips, or anything..." onkeypress="handleChatKeypress(event)">
+                <button onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="destinations-data.js"></script>
+    <script src="wishlist-manager.js"></script>
+    <script src="destinations-script.js"></script>
+    
+    <!-- Chatbot JavaScript -->
+    <script>
+        // Chat functionality
+        let chatOpen = false;
+
+        function toggleChat() {
+            const chatWidget = document.getElementById('chatWidget');
+            const chatToggle = document.getElementById('chatToggle');
+            
+            if (chatOpen) {
+                chatWidget.style.display = 'none';
+                chatToggle.innerHTML = '<i class="fas fa-comments"></i>';
+                chatOpen = false;
+            } else {
+                chatWidget.style.display = 'flex';
+                chatToggle.innerHTML = '<i class="fas fa-times"></i>';
+                chatOpen = true;
+            }
+        }
+
+        function handleChatKeypress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addMessage(response, 'bot');
+            }, 1000);
+        }
+
+        function addMessage(text, type) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            
+            messageDiv.innerHTML = `
+                <div class="message-content">
+                    <p style="margin: 0;">${text}</p>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function generateAIResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+            
+            // Destination-specific responses
+            if (message.includes('beach') || message.includes('ocean') || message.includes('sea')) {
+                return `🏖️ Great choice! I recommend these amazing beach destinations:
+                <br><br>
+                🌴 <strong>Bali, Indonesia</strong> - Tropical paradise with cultural experiences<br>
+                🏝️ <strong>Maldives</strong> - Crystal clear waters and luxury resorts<br>
+                🇬🇷 <strong>Santorini, Greece</strong> - Stunning sunsets and white-washed buildings<br>
+                🇹🇭 <strong>Phuket, Thailand</strong> - Vibrant nightlife and pristine beaches<br><br>
+                Would you like detailed information about any of these destinations?`;
+            }
+            
+            if (message.includes('mountain') || message.includes('hiking') || message.includes('adventure')) {
+                return `⛰️ Perfect for adventure seekers! Here are top mountain destinations:
+                <br><br>
+                🏔️ <strong>Swiss Alps</strong> - World-class skiing and hiking trails<br>
+                🗻 <strong>Mount Fuji, Japan</strong> - Iconic peak with cultural significance<br>
+                🏕️ <strong>Dolomites, Italy</strong> - Dramatic peaks and excellent climbing<br>
+                🥾 <strong>Tatra Mountains</strong> - Lesser-known gem with incredible wildlife<br><br>
+                Need help planning your mountain adventure?`;
+            }
+            
+            if (message.includes('city') || message.includes('urban') || message.includes('culture')) {
+                return `🏙️ Exciting urban destinations await! Try these cultural hotspots:
+                <br><br>
+                🗼 <strong>Tokyo, Japan</strong> - Modern tech meets ancient traditions<br>
+                🗽 <strong>New York City, USA</strong> - The city that never sleeps<br>
+                🏛️ <strong>Rome, Italy</strong> - Ancient history and incredible cuisine<br>
+                🎨 <strong>Barcelona, Spain</strong> - Art, architecture, and Mediterranean vibes<br><br>
+                Which city culture interests you most?`;
+            }
+            
+            if (message.includes('budget') || message.includes('cheap') || message.includes('affordable')) {
+                return `💰 Budget-friendly destinations with amazing value:
+                <br><br>
+                🇻🇳 <strong>Vietnam</strong> - Incredible food and landscapes, very affordable<br>
+                🇮🇳 <strong>India</strong> - Rich culture and history, excellent value<br>
+                🇵🇱 <strong>Poland</strong> - Beautiful cities and nature, budget-friendly<br>
+                🇲🇽 <strong>Mexico</strong> - Great food, beaches, and culture for less<br><br>
+                What's your approximate budget range?`;
+            }
+            
+            if (message.includes('romantic') || message.includes('couple') || message.includes('honeymoon')) {
+                return `💕 Perfect romantic destinations for couples:
+                <br><br>
+                🌹 <strong>Paris, France</strong> - City of love with charming cafes<br>
+                🏝️ <strong>Santorini, Greece</strong> - Stunning sunsets and intimate settings<br>
+                🍝 <strong>Venice, Italy</strong> - Gondola rides and romantic canals<br>
+                🌺 <strong>Bali, Indonesia</strong> - Tropical romance with luxury resorts<br><br>
+                What kind of romantic experience are you dreaming of?`;
+            }
+
+            if (message.includes('family') || message.includes('kids') || message.includes('children')) {
+                return `👨‍👩‍👧‍👦 Amazing family-friendly destinations:
+                <br><br>
+                🏰 <strong>Orlando, USA</strong> - Theme parks and magical experiences<br>
+                🦘 <strong>Gold Coast, Australia</strong> - Beaches and wildlife encounters<br>
+                🏖️ <strong>Mallorca, Spain</strong> - Safe beaches and family resorts<br>
+                🎌 <strong>Tokyo, Japan</strong> - Clean, safe, and full of wonder<br><br>
+                What ages are your children? I can suggest age-appropriate activities!`;
+            }
+            
+            if (message.includes('japan') || message.includes('tokyo')) {
+                return `🗾 Japan is an incredible destination! Here's what you need to know:
+                <br><br>
+                📅 <strong>Best Time to Visit:</strong> March-May (cherry blossoms) or September-November<br>
+                💰 <strong>Budget:</strong> Moderate to high, but many affordable options available<br>
+                🎯 <strong>Must-See:</strong> Tokyo, Kyoto, Mount Fuji, Osaka<br>
+                🍜 <strong>Experience:</strong> Amazing food, temples, modern culture, and natural beauty<br><br>
+                Would you like specific recommendations for cities or activities?`;
+            }
+            
+            if (message.includes('europe') || message.includes('european')) {
+                return `🇪🇺 European destinations offer incredible diversity:
+                <br><br>
+                🏰 <strong>Historical:</strong> Rome, Athens, Prague, Vienna<br>
+                🏖️ <strong>Coastal:</strong> Santorini, French Riviera, Costa del Sol<br>
+                🏔️ <strong>Mountain:</strong> Swiss Alps, Dolomites, Norwegian Fjords<br>
+                🎨 <strong>Cultural:</strong> Paris, Barcelona, Amsterdam, Berlin<br><br>
+                What type of European experience are you looking for?`;
+            }
+            
+            // Default responses
+            const defaultResponses = [
+                `That's interesting! I have detailed information about 250+ destinations worldwide. Could you be more specific about what type of destination you're looking for? (beach, mountain, city, adventure, cultural, etc.)`,
+                
+                `I'd love to help you find the perfect destination! Try asking me about:
+                <br>• Specific countries or regions
+                <br>• Types of activities you enjoy
+                <br>• Your budget range
+                <br>• Best travel seasons
+                <br>• Cultural preferences`,
+                
+                `Great question! I can provide information about destinations by category:
+                <br>🏖️ Beach & Island destinations
+                <br>⛰️ Mountain & Adventure spots  
+                <br>🏙️ Cultural & City experiences
+                <br>🏛️ Historical sites
+                <br>🌿 Nature & Wildlife locations
+                <br><br>What interests you most?`
+            ];
+            
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+
+        function askAboutDestination(destination) {
+            if (!chatOpen) {
+                toggleChat();
+            }
+            
+            setTimeout(() => {
+                const input = document.getElementById('chatInput');
+                input.value = `Tell me about ${destination}`;
+                sendMessage();
+            }, 500);
+        }
+    </script>
+
+    <!-- Wishlist Modal -->
+    <div class="wishlist-modal" id="wishlistModal">
+        <div class="wishlist-content">
+            <div class="wishlist-header">
+                <h2><i class="fas fa-heart"></i> My Wishlist</h2>
+                <button onclick="toggleWishlistModal()" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="wishlist-body" id="wishlistBody">
+                <div class="empty-wishlist" id="emptyWishlist">
+                    <i class="fas fa-heart-broken"></i>
+                    <h3>Your wishlist is empty</h3>
+                    <p>Start adding destinations to your wishlist by clicking the heart icon on destination cards!</p>
+                </div>
+                <div class="wishlist-grid" id="wishlistGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Wishlist Styles */
+        .wishlist-count {
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .wishlist-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .wishlist-content {
+            background: white;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 80vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .wishlist-header {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .wishlist-body {
+            padding: 30px;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .wishlist-item {
+            border: 1px solid #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .wishlist-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .wishlist-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .wishlist-item-content {
+            padding: 15px;
+        }
+
+        .wishlist-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .wishlist-item-location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .wishlist-item-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .remove-wishlist-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .remove-wishlist-btn:hover {
+            background: #ee5a6f;
+            transform: scale(1.05);
+        }
+
+        .empty-wishlist {
+            text-align: center;
+            padding: 50px 20px;
+            color: #666;
+        }
+
+        .empty-wishlist i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .heart-icon {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            z-index: 10;
+        }
+
+        .heart-icon:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .heart-icon.active {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .heart-icon.active:hover {
+            background: #ee5a6f;
+        }
+    </style>
+
+    <!-- Wishlist Modal -->
+    <div class="wishlist-modal" id="wishlistModal">
+        <div class="wishlist-content">
+            <div class="wishlist-header">
+                <h2><i class="fas fa-heart"></i> My Wishlist</h2>
+                <button onclick="toggleWishlistModal()" style="background: none; border: none; color: white; font-size: 1.5rem; cursor: pointer;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="wishlist-body" id="wishlistBody">
+                <div class="empty-wishlist" id="emptyWishlist">
+                    <i class="fas fa-heart-broken"></i>
+                    <h3>Your wishlist is empty</h3>
+                    <p>Start adding destinations to your wishlist by clicking the heart icon on destination cards!</p>
+                </div>
+                <div class="wishlist-grid" id="wishlistGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Wishlist functionality
+        class WishlistManager {
+            constructor() {
+                this.wishlist = this.loadWishlist();
+                this.updateWishlistCount();
+            }
+
+            loadWishlist() {
+                const saved = localStorage.getItem('seatseek_wishlist');
+                return saved ? JSON.parse(saved) : [];
+            }
+
+            saveWishlist() {
+                localStorage.setItem('seatseek_wishlist', JSON.stringify(this.wishlist));
+                this.updateWishlistCount();
+            }
+
+            addToWishlist(destination) {
+                if (!this.isInWishlist(destination.id)) {
+                    this.wishlist.push(destination);
+                    this.saveWishlist();
+                    this.showNotification(`${destination.name} added to wishlist!`, 'success');
+                    return true;
+                }
+                return false;
+            }
+
+            removeFromWishlist(destinationId) {
+                const index = this.wishlist.findIndex(item => item.id === destinationId);
+                if (index > -1) {
+                    const removed = this.wishlist.splice(index, 1)[0];
+                    this.saveWishlist();
+                    this.showNotification(`${removed.name} removed from wishlist!`, 'info');
+                    this.renderWishlist();
+                    return true;
+                }
+                return false;
+            }
+
+            isInWishlist(destinationId) {
+                return this.wishlist.some(item => item.id === destinationId);
+            }
+
+            updateWishlistCount() {
+                const countElement = document.getElementById('wishlistCount');
+                if (countElement) {
+                    countElement.textContent = this.wishlist.length;
+                }
+            }
+
+            renderWishlist() {
+                const wishlistGrid = document.getElementById('wishlistGrid');
+                const emptyWishlist = document.getElementById('emptyWishlist');
+
+                if (this.wishlist.length === 0) {
+                    emptyWishlist.style.display = 'block';
+                    wishlistGrid.style.display = 'none';
+                } else {
+                    emptyWishlist.style.display = 'none';
+                    wishlistGrid.style.display = 'grid';
+                    
+                    wishlistGrid.innerHTML = this.wishlist.map(destination => `
+                        <div class="wishlist-item">
+                            <img src="${destination.image}" alt="${destination.name}">
+                            <div class="wishlist-item-content">
+                                <h3 class="wishlist-item-title">${destination.name}</h3>
+                                <p class="wishlist-item-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    ${destination.country}, ${destination.continent}
+                                </p>
+                                <p>${destination.shortDescription}</p>
+                                <div class="wishlist-item-actions">
+                                    <span style="color: #667eea; font-weight: 600;">${destination.cost}</span>
+                                    <button class="remove-wishlist-btn" onclick="wishlistManager.removeFromWishlist(${destination.id})">
+                                        <i class="fas fa-trash"></i> Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.style.cssText = `
+                    position: fixed;
+                    top: 90px;
+                    right: 20px;
+                    background: ${type === 'success' ? '#28a745' : '#17a2b8'};
+                    color: white;
+                    padding: 12px 20px;
+                    border-radius: 25px;
+                    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+                    z-index: 3000;
+                    animation: slideInRight 0.5s ease;
+                    font-weight: 500;
+                `;
+                notification.innerHTML = `<i class="fas fa-heart" style="margin-right: 8px;"></i>${message}`;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.animation = 'slideOutRight 0.5s ease';
+                    setTimeout(() => notification.remove(), 500);
+                }, 3000);
+            }
+        }
+
+        // Initialize wishlist manager
+        const wishlistManager = new WishlistManager();
+
+        // Wishlist modal functions
+        function toggleWishlistModal() {
+            const modal = document.getElementById('wishlistModal');
+            if (modal.style.display === 'flex') {
+                modal.style.display = 'none';
+                // Clear hash from URL when closing
+                if (window.location.hash === '#wishlist') {
+                    history.pushState('', document.title, window.location.pathname + window.location.search);
+                }
+            } else {
+                modal.style.display = 'flex';
+                wishlistManager.renderWishlist();
+            }
+        }
+
+        // Check for wishlist hash in URL and open modal
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.location.hash === '#wishlist') {
+                setTimeout(() => {
+                    toggleWishlistModal();
+                }, 1000); // Wait for page to load
+            }
+        });
+
+        // Enhanced addToWishlist function
+        function addToWishlist(destinationId) {
+            const destination = window.destinationsApp ? 
+                window.destinationsApp.destinations.find(d => d.id === destinationId) : null;
+            
+            if (destination && wishlistManager.addToWishlist(destination)) {
+                // Update heart icon
+                const heartIcon = document.querySelector(`[onclick="toggleWishlist(${destinationId})"]`);
+                if (heartIcon) {
+                    heartIcon.classList.add('active');
+                    heartIcon.innerHTML = '<i class="fas fa-heart"></i>';
+                }
+            }
+        }
+
+        // Toggle wishlist function for heart icons
+        function toggleWishlist(destinationId) {
+            if (wishlistManager.isInWishlist(destinationId)) {
+                wishlistManager.removeFromWishlist(destinationId);
+                // Update heart icon
+                const heartIcon = document.querySelector(`[onclick="toggleWishlist(${destinationId})"]`);
+                if (heartIcon) {
+                    heartIcon.classList.remove('active');
+                    heartIcon.innerHTML = '<i class="far fa-heart"></i>';
+                }
+            } else {
+                addToWishlist(destinationId);
+            }
+        }
+
+        // Animation styles
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

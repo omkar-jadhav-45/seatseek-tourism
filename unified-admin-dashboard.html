@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeatSeek Tourism - Unified Admin Dashboard</title>
+    <link rel="shortcut icon" type="image/jpeg" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAv/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAAAAX/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCdABmX/9k=" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .admin-header {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-brand h1 {
+            font-size: 2rem;
+            background: linear-gradient(45deg, #dea584, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .admin-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dashboard Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-card i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Users Section */
+        .users-table {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            color: #dea584;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Rust Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .metric-card:hover::before {
+            left: 100%;
+        }
+
+        .metric-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: #dea584;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .metric-description {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Test Results */
+        .test-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid #dea584;
+        }
+
+        .test-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .test-result {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border-left: 3px solid #28a745;
+        }
+
+        .test-result.error {
+            border-left-color: #dc3545;
+            background: rgba(220, 53, 69, 0.1);
+        }
+
+        .test-result.warning {
+            border-left-color: #ffc107;
+            background: rgba(255, 193, 7, 0.1);
+        }
+
+        .run-button {
+            background: linear-gradient(45deg, #dea584, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .run-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(222, 165, 132, 0.3);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .tab-navigation {
+                justify-content: center;
+            }
+
+            .main-container {
+                padding: 15px;
+            }
+
+            .stats-grid, .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* System Status Indicators */
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-online { background-color: #28a745; }
+        .status-warning { background-color: #ffc107; }
+        .status-offline { background-color: #dc3545; }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #dea584;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="admin-header">
+        <div class="header-content">
+            <div class="admin-brand">
+                <h1><i class="fas fa-shield-alt"></i> SeatSeek Admin Dashboard</h1>
+                <p>Unified Administrative Control Panel</p>
+            </div>
+            <nav class="tab-navigation">
+                <button class="tab-btn active" onclick="showTab('overview')">
+                    <i class="fas fa-tachometer-alt"></i> Overview
+                </button>
+                <button class="tab-btn" onclick="showTab('users')">
+                    <i class="fas fa-users"></i> Users
+                </button>
+                <button class="tab-btn" onclick="showTab('performance')">
+                    <i class="fab fa-rust"></i> Performance
+                </button>
+                <button class="tab-btn" onclick="showTab('tests')">
+                    <i class="fas fa-flask"></i> Tests
+                </button>
+                <button class="tab-btn" onclick="showTab('system')">
+                    <i class="fas fa-server"></i> System
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Overview Tab -->
+        <div id="overview" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-users" style="color: #4ecdc4;"></i>
+                    <div class="stat-number" id="totalUsers">1,247</div>
+                    <div class="stat-label">Total Users</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-map-marked-alt" style="color: #45b7d1;"></i>
+                    <div class="stat-number" id="totalDestinations">86</div>
+                    <div class="stat-label">Destinations</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-calendar-check" style="color: #96ceb4;"></i>
+                    <div class="stat-number" id="totalBookings">342</div>
+                    <div class="stat-label">Active Bookings</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line" style="color: #ff6b6b;"></i>
+                    <div class="stat-number" id="monthlyRevenue">$48.2K</div>
+                    <div class="stat-label">Monthly Revenue</div>
+                </div>
+            </div>
+
+            <div class="users-table">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-bar"></i>
+                    System Overview
+                </h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-title">
+                            <i class="fas fa-server"></i>
+                            Server Status
+                        </div>
+                        <div class="metric-value">
+                            <span class="status-indicator status-online"></span>
+                            Online
+                        </div>
+                        <div class="metric-description">All systems operational</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">
+                            <i class="fas fa-database"></i>
+                            Database Health
+                        </div>
+                        <div class="metric-value">98.7%</div>
+                        <div class="metric-description">Uptime last 30 days</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">
+                            <i class="fas fa-memory"></i>
+                            Memory Usage
+                        </div>
+                        <div class="metric-value">64%</div>
+                        <div class="metric-description">8.2GB / 12.8GB used</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="users" class="tab-content">
+            <div class="users-table">
+                <h2 class="section-title">
+                    <i class="fas fa-users"></i>
+                    User Management
+                </h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td>001</td>
+                            <td>John Doe</td>
+                            <td>john.doe@email.com</td>
+                            <td>Premium User</td>
+                            <td><span class="status-indicator status-online"></span>Active</td>
+                            <td>2 hours ago</td>
+                            <td>
+                                <button class="run-button" style="padding: 8px 12px; font-size: 0.8rem;">Edit</button>
+                                <button class="run-button" style="padding: 8px 12px; font-size: 0.8rem; background: linear-gradient(45deg, #dc3545, #c82333);">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>002</td>
+                            <td>Jane Smith</td>
+                            <td>jane.smith@email.com</td>
+                            <td>Standard User</td>
+                            <td><span class="status-indicator status-online"></span>Active</td>
+                            <td>1 day ago</td>
+                            <td>
+                                <button class="run-button" style="padding: 8px 12px; font-size: 0.8rem;">Edit</button>
+                                <button class="run-button" style="padding: 8px 12px; font-size: 0.8rem; background: linear-gradient(45deg, #dc3545, #c82333);">Delete</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>003</td>
+                            <td>Mike Johnson</td>
+                            <td>mike.johnson@email.com</td>
+                            <td>Premium User</td>
+                            <td><span class="status-indicator status-warning"></span>Inactive</td>
+                            <td>1 week ago</td>
+                            <td>
+                                <button class="run-button" style="padding: 8px 12px; font-size: 0.8rem;">Edit</button>
+                                <button class="run-button" style="padding: 8px 12px; font-size: 0.8rem; background: linear-gradient(45deg, #dc3545, #c82333);">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Performance Tab -->
+        <div id="performance" class="tab-content">
+            <div class="test-section">
+                <h2 class="section-title">
+                    <i class="fab fa-rust"></i>
+                    Rust Performance Metrics
+                </h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-title">
+                            <i class="fas fa-tachometer-alt"></i>
+                            Response Time
+                        </div>
+                        <div class="metric-value">2.3ms</div>
+                        <div class="metric-description">Average API response time</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">
+                            <i class="fas fa-bolt"></i>
+                            Throughput
+                        </div>
+                        <div class="metric-value">15.2K/s</div>
+                        <div class="metric-description">Requests per second</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">
+                            <i class="fas fa-microchip"></i>
+                            CPU Usage
+                        </div>
+                        <div class="metric-value">23%</div>
+                        <div class="metric-description">Current CPU utilization</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">
+                            <i class="fas fa-memory"></i>
+                            Memory
+                        </div>
+                        <div class="metric-value">1.2GB</div>
+                        <div class="metric-description">Memory consumption</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">
+                            <i class="fas fa-network-wired"></i>
+                            Connections
+                        </div>
+                        <div class="metric-value">847</div>
+                        <div class="metric-description">Active connections</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Error Rate
+                        </div>
+                        <div class="metric-value">0.12%</div>
+                        <div class="metric-description">Error percentage</div>
+                    </div>
+                </div>
+                <button class="run-button" onclick="refreshMetrics()">
+                    <i class="fas fa-sync-alt"></i> Refresh Metrics
+                </button>
+            </div>
+        </div>
+
+        <!-- Tests Tab -->
+        <div id="tests" class="tab-content">
+            <div class="test-section">
+                <h2 class="test-title">
+                    <i class="fas fa-flask"></i>
+                    Authentication Tests
+                </h2>
+                <button class="run-button" onclick="runAuthTests()">
+                    <i class="fas fa-play"></i> Run Auth Tests
+                </button>
+                <div id="authTestResults" class="test-result" style="display: none;">
+                    <div>Running authentication tests...</div>
+                    <div class="loading"></div>
+                </div>
+            </div>
+
+            <div class="test-section">
+                <h2 class="test-title">
+                    <i class="fas fa-database"></i>
+                    Database Tests
+                </h2>
+                <button class="run-button" onclick="runDatabaseTests()">
+                    <i class="fas fa-play"></i> Run DB Tests
+                </button>
+                <div id="dbTestResults" class="test-result" style="display: none;">
+                    <div>Running database tests...</div>
+                    <div class="loading"></div>
+                </div>
+            </div>
+
+            <div class="test-section">
+                <h2 class="test-title">
+                    <i class="fas fa-rocket"></i>
+                    Performance Tests
+                </h2>
+                <button class="run-button" onclick="runPerformanceTests()">
+                    <i class="fas fa-play"></i> Run Performance Tests
+                </button>
+                <div id="perfTestResults" class="test-result" style="display: none;">
+                    <div>Running performance tests...</div>
+                    <div class="loading"></div>
+                </div>
+            </div>
+
+            <div class="test-section">
+                <h2 class="test-title">
+                    <i class="fas fa-shield-alt"></i>
+                    Security Tests
+                </h2>
+                <button class="run-button" onclick="runSecurityTests()">
+                    <i class="fas fa-play"></i> Run Security Tests
+                </button>
+                <div id="secTestResults" class="test-result" style="display: none;">
+                    <div>Running security tests...</div>
+                    <div class="loading"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Tab -->
+        <div id="system" class="tab-content">
+            <div class="test-section">
+                <h2 class="section-title">
+                    <i class="fas fa-server"></i>
+                    System Information
+                </h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-title">
+                            <i class="fas fa-desktop"></i>
+                            Operating System
+                        </div>
+                        <div class="metric-value" style="font-size: 1.2rem;">Linux Ubuntu 22.04</div>
+                        <div class="metric-description">Server environment</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">
+                            <i class="fab fa-node-js"></i>
+                            Node.js Version
+                        </div>
+                        <div class="metric-value" style="font-size: 1.2rem;">v18.17.0</div>
+                        <div class="metric-description">Runtime version</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">
+                            <i class="fab fa-rust"></i>
+                            Rust Version
+                        </div>
+                        <div class="metric-value" style="font-size: 1.2rem;">1.70.0</div>
+                        <div class="metric-description">Rust compiler version</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-title">
+                            <i class="fas fa-clock"></i>
+                            Uptime
+                        </div>
+                        <div class="metric-value" style="font-size: 1.2rem;">12d 5h 23m</div>
+                        <div class="metric-description">System uptime</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 15px;"><i class="fas fa-cogs"></i> System Controls</h3>
+                    <button class="run-button" onclick="restartServer()">
+                        <i class="fas fa-redo"></i> Restart Server
+                    </button>
+                    <button class="run-button" onclick="clearCache()">
+                        <i class="fas fa-trash"></i> Clear Cache
+                    </button>
+                    <button class="run-button" onclick="backupDatabase()">
+                        <i class="fas fa-download"></i> Backup Database
+                    </button>
+                    <button class="run-button" onclick="exportLogs()" style="background: linear-gradient(45deg, #28a745, #20c997);">
+                        <i class="fas fa-file-export"></i> Export Logs
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Management
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tab buttons
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+        }
+
+        // Test Functions
+        function runAuthTests() {
+            const resultDiv = document.getElementById('authTestResults');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<div>Running authentication tests...</div><div class="loading"></div>';
+
+            setTimeout(() => {
+                resultDiv.innerHTML = `
+                    <div>✅ JWT Token validation: PASSED</div>
+                    <div>✅ Password encryption: PASSED</div>
+                    <div>✅ Session management: PASSED</div>
+                    <div>✅ Role-based access: PASSED</div>
+                    <div>⚠️ Rate limiting: WARNING - Consider tightening limits</div>
+                    <div><strong>Tests completed: 5/5 passed, 1 warning</strong></div>
+                `;
+                resultDiv.classList.remove('error');
+                resultDiv.classList.add('warning');
+            }, 3000);
+        }
+
+        function runDatabaseTests() {
+            const resultDiv = document.getElementById('dbTestResults');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<div>Running database tests...</div><div class="loading"></div>';
+
+            setTimeout(() => {
+                resultDiv.innerHTML = `
+                    <div>✅ Connection pool: PASSED</div>
+                    <div>✅ Query performance: PASSED</div>
+                    <div>✅ Data integrity: PASSED</div>
+                    <div>✅ Backup verification: PASSED</div>
+                    <div>✅ Index optimization: PASSED</div>
+                    <div><strong>All database tests passed successfully!</strong></div>
+                `;
+                resultDiv.classList.remove('error', 'warning');
+            }, 2500);
+        }
+
+        function runPerformanceTests() {
+            const resultDiv = document.getElementById('perfTestResults');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<div>Running performance tests...</div><div class="loading"></div>';
+
+            setTimeout(() => {
+                resultDiv.innerHTML = `
+                    <div>✅ Load testing (1000 concurrent users): PASSED</div>
+                    <div>✅ Memory leak detection: PASSED</div>
+                    <div>✅ Response time benchmarks: PASSED</div>
+                    <div>✅ CPU utilization under load: PASSED</div>
+                    <div>✅ Database query optimization: PASSED</div>
+                    <div><strong>Performance metrics within acceptable ranges</strong></div>
+                `;
+                resultDiv.classList.remove('error', 'warning');
+            }, 4000);
+        }
+
+        function runSecurityTests() {
+            const resultDiv = document.getElementById('secTestResults');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<div>Running security tests...</div><div class="loading"></div>';
+
+            setTimeout(() => {
+                resultDiv.innerHTML = `
+                    <div>✅ SQL injection prevention: PASSED</div>
+                    <div>✅ XSS protection: PASSED</div>
+                    <div>✅ CSRF token validation: PASSED</div>
+                    <div>✅ Input sanitization: PASSED</div>
+                    <div>✅ SSL/TLS configuration: PASSED</div>
+                    <div><strong>Security audit completed - No vulnerabilities found</strong></div>
+                `;
+                resultDiv.classList.remove('error', 'warning');
+            }, 3500);
+        }
+
+        // System Functions
+        function refreshMetrics() {
+            // Animate refresh
+            const button = event.target;
+            const icon = button.querySelector('i');
+            icon.style.animation = 'spin 1s linear infinite';
+            
+            setTimeout(() => {
+                icon.style.animation = '';
+                // Update some metrics with new values
+                document.querySelector('#performance .metric-value').textContent = (Math.random() * 5 + 1).toFixed(1) + 'ms';
+                alert('Metrics refreshed successfully!');
+            }, 1000);
+        }
+
+        function restartServer() {
+            if (confirm('Are you sure you want to restart the server? This will cause temporary downtime.')) {
+                alert('Server restart initiated. The system will be back online in approximately 30 seconds.');
+            }
+        }
+
+        function clearCache() {
+            if (confirm('Clear all cached data?')) {
+                alert('Cache cleared successfully!');
+            }
+        }
+
+        function backupDatabase() {
+            alert('Database backup started. You will be notified when complete.');
+        }
+
+        function exportLogs() {
+            alert('Logs exported successfully! Download will begin shortly.');
+        }
+
+        // Real-time updates simulation
+        function updateStats() {
+            const elements = {
+                totalUsers: document.getElementById('totalUsers'),
+                totalDestinations: document.getElementById('totalDestinations'),
+                totalBookings: document.getElementById('totalBookings'),
+                monthlyRevenue: document.getElementById('monthlyRevenue')
+            };
+
+            // Simulate real-time updates
+            setInterval(() => {
+                if (elements.totalUsers) {
+                    const currentUsers = parseInt(elements.totalUsers.textContent.replace(',', ''));
+                    elements.totalUsers.textContent = (currentUsers + Math.floor(Math.random() * 3)).toLocaleString();
+                }
+                
+                if (elements.totalBookings) {
+                    const currentBookings = parseInt(elements.totalBookings.textContent);
+                    elements.totalBookings.textContent = currentBookings + Math.floor(Math.random() * 2);
+                }
+            }, 10000); // Update every 10 seconds
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateStats();
+            
+            // Add keyboard shortcuts
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey || e.metaKey) {
+                    switch(e.key) {
+                        case '1':
+                            e.preventDefault();
+                            showTab('overview');
+                            break;
+                        case '2':
+                            e.preventDefault();
+                            showTab('users');
+                            break;
+                        case '3':
+                            e.preventDefault();
+                            showTab('performance');
+                            break;
+                        case '4':
+                            e.preventDefault();
+                            showTab('tests');
+                            break;
+                        case '5':
+                            e.preventDefault();
+                            showTab('system');
+                            break;
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>

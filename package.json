@@ -1,0 +1,55 @@
+{
+  "name": "seatseek-tourism",
+  "version": "1.0.0",
+  "description": "A comprehensive tourism management platform with AI-powered chatbot, admin dashboard, and complete booking system",
+  "main": "index.html",
+  "scripts": {
+    "start": "node admin-deployment/server.js",
+    "backend": "cd backend && npm start",
+    "dev": "cd backend && npm run dev",
+    "install-deps": "cd backend && npm install && cd ../admin-deployment && npm install",
+    "setup": "cd backend && npm run init-db && npm run seed-db",
+    "admin": "cd admin-deployment && node server.js",
+    "test": "cd backend && npm test"
+  },
+  "keywords": [
+    "tourism",
+    "travel",
+    "chatbot",
+    "booking-system",
+    "nodejs",
+    "express",
+    "mongodb",
+    "admin-dashboard",
+    "ai-assistant",
+    "authentication",
+    "analytics",
+    "responsive-design"
+  ],
+  "author": "SeatSeek Tourism Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/seatseek-tourism.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/seatseek-tourism/issues"
+  },
+  "homepage": "https://github.com/yourusername/seatseek-tourism#readme",
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

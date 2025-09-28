@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeatSeek Tourism - AI Travel Assistant</title>
+    <link rel="shortcut icon" type="image/jpeg" href="logo.jpeg" />
+    <link rel="stylesheet" href="destinations-style.css">
+    <link rel="stylesheet" href="logo-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <style>
+        /* Page-specific Styles */
+        .status-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-top: 100px;
+        }
+
+        .status-header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.3);
+        }
+
+        .ai-status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .ai-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(102, 126, 234, 0.1);
+        }
+
+        .ai-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .ai-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .ai-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .destination-suggestions {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .suggestion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .suggestion-card {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .suggestion-card:hover {
+            border-color: var(--primary-color);
+            transform: scale(1.02);
+        }
+
+        /* Chat Widget Styles */
+        .chat-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .chat-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        .live-chat-widget {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            width: 380px;
+            height: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            display: flex;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.bot {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 80%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .message.bot .message-content {
+            background: white;
+            color: #333;
+            border: 1px solid #e9ecef;
+        }
+
+        .chat-input {
+            padding: 20px;
+            border-top: 1px solid #e9ecef;
+            background: white;
+        }
+
+        .chat-input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .chat-input input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .chat-input button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input button:hover {
+            transform: scale(1.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .live-chat-widget {
+                width: calc(100vw - 40px);
+                right: 20px;
+                left: 20px;
+                height: 70vh;
+            }
+            
+            .status-container {
+                padding: 10px;
+                padding-top: 80px;
+            }
+            
+            .status-header {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">
+                    <img src="logo.jpeg" alt="SeatSeek Tourism" style="height: 40px;">
+                    <span>SeatSeek Tourism</span>
+                </a>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="status.html" class="active">AI Assistant</a></li>
+                <li><a href="login.html">Login Portal</a></li>
+                <li><a href="destinations.html">Destinations</a></li>
+                <li>
+                    <button onclick="toggleWishlistModal()" style="background: none; border: none; color: inherit; cursor: pointer; display: flex; align-items: center; gap: 5px; font-size: inherit; font-family: inherit;">
+                        <i class="fas fa-heart"></i>
+                        <span>Wishlist</span>
+                        <span class="wishlist-count" id="wishlistCount">0</span>
+                    </button>
+                </li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="status-container">
+        <!-- Breadcrumb Navigation -->
+        <div style="background: white; border-radius: 15px; padding: 15px 25px; margin-bottom: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);" data-aos="fade-down">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 8px 15px; border-radius: 20px; font-weight: 600;">
+                    <i class="fas fa-robot" style="margin-right: 8px;"></i>
+                    1. AI Assistant
+                </div>
+                <i class="fas fa-arrow-right" style="color: #ccc;"></i>
+                <div style="display: flex; align-items: center; background: #f8f9fa; color: #666; padding: 8px 15px; border-radius: 20px;">
+                    <i class="fas fa-sign-in-alt" style="margin-right: 8px;"></i>
+                    2. Login Portal
+                </div>
+                <i class="fas fa-arrow-right" style="color: #ccc;"></i>
+                <div style="display: flex; align-items: center; background: #f8f9fa; color: #666; padding: 8px 15px; border-radius: 20px;">
+                    <i class="fas fa-map-marked-alt" style="margin-right: 8px;"></i>
+                    3. Destinations
+                </div>
+            </div>
+        </div>
+        
+        <!-- Header Section -->
+        <div class="status-header" data-aos="fade-up">
+            <div style="background: rgba(255,255,255,0.1); border-radius: 30px; padding: 10px 20px; margin-bottom: 20px; display: inline-block;">
+                <span style="opacity: 0.8; font-size: 0.9rem;">Step 1 of 3:</span> <strong>AI Assistant</strong>
+            </div>
+            <h1 style="font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 20px;">
+                🤖 AI Travel Assistant
+            </h1>
+            <p style="font-size: 1.2rem; opacity: 0.9; margin-bottom: 0;">
+                Your intelligent companion for discovering perfect destinations from our catalog of 250+ amazing places worldwide
+            </p>
+        </div>
+
+        <!-- AI Status Grid -->
+        <div class="ai-status-grid">
+            <div class="ai-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="ai-icon">🧠</div>
+                <h3 style="color: var(--text-dark); margin-bottom: 15px;">Smart Recommendations</h3>
+                <p style="color: var(--text-light); margin: 0;">AI-powered destination matching based on your preferences, budget, and travel style</p>
+            </div>
+            
+            <div class="ai-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="ai-icon">💬</div>
+                <h3 style="color: var(--text-dark); margin-bottom: 15px;">Live Chat Support</h3>
+                <p style="color: var(--text-light); margin: 0;">24/7 intelligent chat assistance for destination queries and travel planning</p>
+            </div>
+            
+            <div class="ai-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="ai-icon">🌍</div>
+                <h3 style="color: var(--text-dark); margin-bottom: 15px;">Global Database</h3>
+                <p style="color: var(--text-light); margin: 0;">Comprehensive information about 250+ destinations across all continents</p>
+            </div>
+        </div>
+
+        <!-- AI Statistics -->
+        <div class="ai-stats" data-aos="fade-up">
+            <div class="stat-item">
+                <span class="stat-number">250+</span>
+                <span>Destinations</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">24/7</span>
+                <span>AI Support</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">95%</span>
+                <span>Accuracy Rate</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">1M+</span>
+                <span>Recommendations</span>
+            </div>
+        </div>
+
+        <!-- Popular Destination Suggestions -->
+        <div class="destination-suggestions" data-aos="fade-up">
+            <h2 style="text-align: center; color: var(--text-dark); margin-bottom: 30px; font-family: 'Playfair Display', serif;">
+                🎯 Popular AI Recommendations
+            </h2>
+            <div class="suggestion-grid">
+                <div class="suggestion-card" onclick="askAboutDestination('Bali beach destinations')">
+                    <i class="fas fa-umbrella-beach" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                    <h4 style="color: var(--text-dark); margin-bottom: 10px;">🏖️ Beach Paradise</h4>
+                    <p style="color: var(--text-light); margin: 0;">Tropical beaches, crystal waters</p>
+                </div>
+                
+                <div class="suggestion-card" onclick="askAboutDestination('mountain adventure destinations')">
+                    <i class="fas fa-mountain" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                    <h4 style="color: var(--text-dark); margin-bottom: 10px;">⛰️ Mountain Adventures</h4>
+                    <p style="color: var(--text-light); margin: 0;">Hiking trails, scenic peaks</p>
+                </div>
+                
+                <div class="suggestion-card" onclick="askAboutDestination('cultural city destinations')">
+                    <i class="fas fa-city" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                    <h4 style="color: var(--text-dark); margin-bottom: 10px;">🏛️ Cultural Cities</h4>
+                    <p style="color: var(--text-light); margin: 0;">Historic sites, local culture</p>
+                </div>
+                
+                <div class="suggestion-card" onclick="askAboutDestination('budget friendly destinations')">
+                    <i class="fas fa-coins" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                    <h4 style="color: var(--text-dark); margin-bottom: 10px;">💰 Budget-Friendly</h4>
+                    <p style="color: var(--text-light); margin: 0;">Great value destinations</p>
+                </div>
+                
+                <div class="suggestion-card" onclick="askAboutDestination('romantic destinations for couples')">
+                    <i class="fas fa-heart" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                    <h4 style="color: var(--text-dark); margin-bottom: 10px;">💕 Romantic Getaways</h4>
+                    <p style="color: var(--text-light); margin: 0;">Perfect for couples</p>
+                </div>
+                
+                <div class="suggestion-card" onclick="askAboutDestination('family friendly destinations')">
+                    <i class="fas fa-users" style="font-size: 2rem; color: var(--primary-color); margin-bottom: 15px;"></i>
+                    <h4 style="color: var(--text-dark); margin-bottom: 10px;">👨‍👩‍👧‍👦 Family Fun</h4>
+                    <p style="color: var(--text-light); margin: 0;">Kid-friendly activities</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works -->
+        <div style="background: white; border-radius: 20px; padding: 40px; margin: 40px 0; text-align: center;" data-aos="fade-up">
+            <h2 style="color: var(--text-dark); margin-bottom: 30px; font-family: 'Playfair Display', serif;">
+                🚀 How Our AI Works
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 30px;">
+                <div>
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">1</div>
+                    <h4 style="color: var(--text-dark); margin-bottom: 10px;">Ask Questions</h4>
+                    <p style="color: var(--text-light); margin: 0;">Tell us about your travel preferences</p>
+                </div>
+                <div>
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">2</div>
+                    <h4 style="color: var(--text-dark); margin-bottom: 10px;">AI Analysis</h4>
+                    <p style="color: var(--text-light); margin: 0;">Our AI analyzes 250+ destinations</p>
+                </div>
+                <div>
+                    <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem;">3</div>
+                    <h4 style="color: var(--text-dark); margin-bottom: 10px;">Get Recommendations</h4>
+                    <p style="color: var(--text-light); margin: 0;">Receive personalized suggestions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div style="text-align: center; margin: 50px 0; padding: 40px; background: var(--light-gray); border-radius: 20px;" data-aos="fade-up">
+            <h3 style="color: var(--text-dark); margin-bottom: 20px; font-family: 'Playfair Display', serif;">
+                Ready to Find Your Perfect Destination?
+            </h3>
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="destinations.html" class="btn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; transition: all 0.3s ease;">
+                    <i class="fas fa-search" style="margin-right: 8px;"></i>
+                    Browse All Destinations
+                </a>
+                <button onclick="toggleChat()" class="btn" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%); color: white; padding: 12px 25px; border-radius: 25px; border: none; font-weight: 600; display: inline-flex; align-items: center; cursor: pointer; transition: all 0.3s ease;">
+                    <i class="fas fa-robot" style="margin-right: 8px;"></i>
+                    Ask AI Assistant
+                </button>
+                <a href="login.html" class="btn" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 12px 25px; border-radius: 25px; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; transition: all 0.3s ease;">
+                    <i class="fas fa-arrow-right" style="margin-right: 8px;"></i>
+                    Next: Login Portal
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Toggle Button -->
+    <div class="chat-toggle" id="chatToggle" onclick="toggleChat()">
+        <i class="fas fa-comments"></i>
+    </div>
+
+    <!-- Live Chat Widget -->
+    <div class="live-chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <div style="display: flex; align-items: center;">
+                <div style="width: 40px; height: 40px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 15px;">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h4 style="margin: 0; font-size: 1.1rem;">AI Travel Assistant</h4>
+                    <p style="margin: 0; font-size: 0.8rem; opacity: 0.8;">Online • Ready to help</p>
+                </div>
+            </div>
+            <button onclick="toggleChat()" style="background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    <p style="margin: 0;">👋 Hello! I'm your AI Travel Assistant. I can help you discover amazing destinations from our collection of 250+ places worldwide!</p>
+                </div>
+            </div>
+            <div class="message bot">
+                <div class="message-content">
+                    <p style="margin: 0;">Try asking me:</p>
+                    <ul style="margin: 5px 0; padding-left: 15px;">
+                        <li>"Show me beach destinations"</li>
+                        <li>"What's the best time to visit Japan?"</li>
+                        <li>"Budget-friendly European destinations"</li>
+                        <li>"Adventure destinations for hiking"</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input">
+            <div class="chat-input-group">
+                <input type="text" id="chatInput" placeholder="Ask about destinations, travel tips, or anything..." onkeypress="handleChatKeypress(event)">
+                <button onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="wishlist-manager.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            mirror: false
+        });
+
+        // Chat functionality
+        let chatOpen = false;
+
+        function toggleChat() {
+            const chatWidget = document.getElementById('chatWidget');
+            const chatToggle = document.getElementById('chatToggle');
+            
+            if (chatOpen) {
+                chatWidget.style.display = 'none';
+                chatToggle.innerHTML = '<i class="fas fa-comments"></i>';
+                chatOpen = false;
+            } else {
+                chatWidget.style.display = 'flex';
+                chatToggle.innerHTML = '<i class="fas fa-times"></i>';
+                chatOpen = true;
+            }
+        }
+
+        function handleChatKeypress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message === '') return;
+            
+            addMessage(message, 'user');
+            input.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addMessage(response, 'bot');
+            }, 1000);
+        }
+
+        function addMessage(text, type) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            
+            messageDiv.innerHTML = `
+                <div class="message-content">
+                    <p style="margin: 0;">${text}</p>
+                </div>
+            `;
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function generateAIResponse(userMessage) {
+            const message = userMessage.toLowerCase();
+            
+            // Destination-specific responses
+            if (message.includes('beach') || message.includes('ocean') || message.includes('sea')) {
+                return `🏖️ Great choice! I recommend these amazing beach destinations:
+                <br><br>
+                🌴 <strong>Bali, Indonesia</strong> - Tropical paradise with cultural experiences<br>
+                🏝️ <strong>Maldives</strong> - Crystal clear waters and luxury resorts<br>
+                🇬🇷 <strong>Santorini, Greece</strong> - Stunning sunsets and white-washed buildings<br>
+                🇹🇭 <strong>Phuket, Thailand</strong> - Vibrant nightlife and pristine beaches<br><br>
+                Would you like detailed information about any of these destinations?`;
+            }
+            
+            if (message.includes('mountain') || message.includes('hiking') || message.includes('adventure')) {
+                return `⛰️ Perfect for adventure seekers! Here are top mountain destinations:
+                <br><br>
+                🏔️ <strong>Swiss Alps</strong> - World-class skiing and hiking trails<br>
+                🗻 <strong>Mount Fuji, Japan</strong> - Iconic peak with cultural significance<br>
+                🏕️ <strong>Dolomites, Italy</strong> - Dramatic peaks and excellent climbing<br>
+                🥾 <strong>Tatra Mountains</strong> - Lesser-known gem with incredible wildlife<br><br>
+                Need help planning your mountain adventure?`;
+            }
+            
+            if (message.includes('city') || message.includes('urban') || message.includes('culture')) {
+                return `🏙️ Exciting urban destinations await! Try these cultural hotspots:
+                <br><br>
+                🗼 <strong>Tokyo, Japan</strong> - Modern tech meets ancient traditions<br>
+                🗽 <strong>New York City, USA</strong> - The city that never sleeps<br>
+                🏛️ <strong>Rome, Italy</strong> - Ancient history and incredible cuisine<br>
+                🎨 <strong>Barcelona, Spain</strong> - Art, architecture, and Mediterranean vibes<br><br>
+                Which city culture interests you most?`;
+            }
+            
+            if (message.includes('budget') || message.includes('cheap') || message.includes('affordable')) {
+                return `💰 Budget-friendly destinations with amazing value:
+                <br><br>
+                🇻🇳 <strong>Vietnam</strong> - Incredible food and landscapes, very affordable<br>
+                🇮🇳 <strong>India</strong> - Rich culture and history, excellent value<br>
+                🇵🇱 <strong>Poland</strong> - Beautiful cities and nature, budget-friendly<br>
+                🇲🇽 <strong>Mexico</strong> - Great food, beaches, and culture for less<br><br>
+                What's your approximate budget range?`;
+            }
+            
+            if (message.includes('japan') || message.includes('tokyo')) {
+                return `🗾 Japan is an incredible destination! Here's what you need to know:
+                <br><br>
+                📅 <strong>Best Time to Visit:</strong> March-May (cherry blossoms) or September-November<br>
+                💰 <strong>Budget:</strong> Moderate to high, but many affordable options available<br>
+                🎯 <strong>Must-See:</strong> Tokyo, Kyoto, Mount Fuji, Osaka<br>
+                🍜 <strong>Experience:</strong> Amazing food, temples, modern culture, and natural beauty<br><br>
+                Would you like specific recommendations for cities or activities?`;
+            }
+            
+            if (message.includes('europe') || message.includes('european')) {
+                return `🇪🇺 European destinations offer incredible diversity:
+                <br><br>
+                🏰 <strong>Historical:</strong> Rome, Athens, Prague, Vienna<br>
+                🏖️ <strong>Coastal:</strong> Santorini, French Riviera, Costa del Sol<br>
+                🏔️ <strong>Mountain:</strong> Swiss Alps, Dolomites, Norwegian Fjords<br>
+                🎨 <strong>Cultural:</strong> Paris, Barcelona, Amsterdam, Berlin<br><br>
+                What type of European experience are you looking for?`;
+            }
+
+            if (message.includes('romantic') || message.includes('couple') || message.includes('honeymoon')) {
+                return `💕 Perfect romantic destinations for couples:
+                <br><br>
+                🌹 <strong>Paris, France</strong> - City of love with charming cafes<br>
+                🏝️ <strong>Santorini, Greece</strong> - Stunning sunsets and intimate settings<br>
+                🍝 <strong>Venice, Italy</strong> - Gondola rides and romantic canals<br>
+                🌺 <strong>Bali, Indonesia</strong> - Tropical romance with luxury resorts<br><br>
+                What kind of romantic experience are you dreaming of?`;
+            }
+
+            if (message.includes('family') || message.includes('kids') || message.includes('children')) {
+                return `👨‍👩‍👧‍👦 Amazing family-friendly destinations:
+                <br><br>
+                🏰 <strong>Orlando, USA</strong> - Theme parks and magical experiences<br>
+                🦘 <strong>Gold Coast, Australia</strong> - Beaches and wildlife encounters<br>
+                🏖️ <strong>Mallorca, Spain</strong> - Safe beaches and family resorts<br>
+                🎌 <strong>Tokyo, Japan</strong> - Clean, safe, and full of wonder<br><br>
+                What ages are your children? I can suggest age-appropriate activities!`;
+            }
+            
+            // Default responses
+            const defaultResponses = [
+                `That's interesting! I have detailed information about 250+ destinations worldwide. Could you be more specific about what type of destination you're looking for? (beach, mountain, city, adventure, cultural, etc.)`,
+                
+                `I'd love to help you find the perfect destination! Try asking me about:
+                <br>• Specific countries or regions
+                <br>• Types of activities you enjoy
+                <br>• Your budget range
+                <br>• Best travel seasons
+                <br>• Cultural preferences`,
+                
+                `Great question! I can provide information about destinations by category:
+                <br>🏖️ Beach & Island destinations
+                <br>⛰️ Mountain & Adventure spots  
+                <br>🏙️ Cultural & City experiences
+                <br>🏛️ Historical sites
+                <br>🌿 Nature & Wildlife locations
+                <br><br>What interests you most?`
+            ];
+            
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+
+        function askAboutDestination(destination) {
+            if (!chatOpen) {
+                toggleChat();
+            }
+            
+            setTimeout(() => {
+                const input = document.getElementById('chatInput');
+                input.value = `Tell me about ${destination}`;
+                sendMessage();
+            }, 500);
+        }
+
+        // Navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                });
+            }
+
+            // Check authentication status
+            checkAuthStatus();
+        });
+
+        function checkAuthStatus() {
+            const token = localStorage.getItem('authToken');
+            const userEmail = localStorage.getItem('userEmail');
+            
+            if (token && userEmail) {
+                const userEmailElement = document.getElementById('userEmail');
+                const logoutBtn = document.querySelector('.logout-btn');
+                if (userEmailElement) userEmailElement.textContent = userEmail;
+                if (logoutBtn) logoutBtn.style.display = 'block';
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('authToken');
+            localStorage.removeItem('userEmail');
+            window.location.href = 'login.html';
+        }
+
+        // Wishlist functionality for status page
+        function toggleWishlistModal() {
+            // Redirect to destinations page to view wishlist
+            window.location.href = 'destinations.html#wishlist';
+        }
+
+        // Initialize wishlist count display
+        document.addEventListener('DOMContentLoaded', function() {
+            const wishlist = JSON.parse(localStorage.getItem('seatseek_wishlist') || '[]');
+            const countElement = document.getElementById('wishlistCount');
+            if (countElement) {
+                countElement.textContent = wishlist.length;
+            }
+        });
+    </script>
+
+    <style>
+        /* Wishlist count styling for status page */
+        .wishlist-count {
+            background: #ff6b6b;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.8rem;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-left: 5px;
+        }
+    </style>
+</body>
+</html>
